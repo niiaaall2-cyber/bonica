@@ -58,13 +58,27 @@ export function Doctor({ onBook }: { onBook: () => void }) {
         <ul className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-12">
           {doctors.map((d, i) => (
             <Reveal as="li" key={d.id} delay={i * 0.08} className={i === 0 ? 'lg:col-span-5 lg:col-start-1' : 'lg:col-span-5 lg:col-start-7 lg:mt-24'}>
-              <div className="group aspect-[4/5] overflow-hidden rounded-[18px] bg-bone">
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-[18px] bg-bone">
                 <img
                   src={d.photo}
                   alt={`Portrait of ${d.name}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.03]"
                 />
+                {d.experience && (
+                  <div className="absolute bottom-4 left-4 flex items-center gap-3.5 rounded-[16px] bg-white/90 py-3 pl-4 pr-5 shadow-[0_10px_30px_rgba(0,0,0,0.12)] backdrop-blur-md md:bottom-5 md:left-5">
+                    <span className="display text-[2.6rem] leading-none text-forest md:text-[3rem]">
+                      {d.experience.years}
+                      {d.experience.plus && <span className="text-[#8E622A]">+</span>}
+                    </span>
+                    <span className="h-9 w-px bg-ink/15" aria-hidden="true" />
+                    <span className="text-[12px] font-medium uppercase leading-[1.35] tracking-[0.08em] text-ink-soft">
+                      Years of
+                      <br />
+                      experience
+                    </span>
+                  </div>
+                )}
               </div>
               <div className="mt-6 flex items-baseline justify-between gap-4 border-b border-ink/12 pb-5">
                 <h3 className="display text-[2rem] md:text-[2.4rem]">{d.name}</h3>
@@ -74,7 +88,17 @@ export function Doctor({ onBook }: { onBook: () => void }) {
               {d.bio.length > 0 && (
                 <div className="mt-5 max-w-md space-y-3 text-[16px] leading-relaxed text-ink-soft">
                   {d.bio.map((para) => (
-                    <p key={para}>{para}</p>
+                    <p key={para}>
+                      {para.split('**').map((part, k) =>
+                        k % 2 ? (
+                          <strong key={k} className="font-semibold text-forest">
+                            {part}
+                          </strong>
+                        ) : (
+                          part
+                        ),
+                      )}
+                    </p>
                   ))}
                 </div>
               )}

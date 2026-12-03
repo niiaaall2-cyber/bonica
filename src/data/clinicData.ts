@@ -35,6 +35,8 @@ export interface Doctor {
   bio: string[];
   interests: string[];
   closing?: string;
+  /** Years of experience shown as a badge on the portrait, e.g. { years: 10, plus: true } */
+  experience?: { years: number; plus?: boolean };
 }
 
 export const doctors: Doctor[] = [
@@ -43,8 +45,9 @@ export const doctors: Doctor[] = [
     name: 'Dr. Jasla P',
     role: 'Ayurvedic Physician · Skin & Hair Care Specialist · Postnatal Care',
     photo: '/team/dr-jasla-p.jpg',
+    experience: { years: 10, plus: true },
     bio: [
-      'Dr. Jasla is a qualified Ayurvedic physician with over 10 years of professional experience across various reputed medical institutions. With a special interest in skin and hair care, she is passionate about providing holistic, personalised Ayurvedic healthcare.',
+      'Dr. Jasla is a qualified Ayurvedic physician with **over 10 years** of professional experience across various reputed medical institutions. With a special interest in skin and hair care, she is passionate about providing holistic, personalised Ayurvedic healthcare.',
       'She believes in combining the wisdom of traditional Ayurveda with a patient-centred approach to support natural beauty, overall well-being and healthy living.',
     ],
     interests: ['Skin health', 'Hair and scalp care', 'Postnatal wellness'],
@@ -56,8 +59,9 @@ export const doctors: Doctor[] = [
     name: 'Dr. Farshana Kuniyil',
     role: 'BAMS · Ayurvedic Physician',
     photo: '/team/dr-farsana.jpg',
+    experience: { years: 7 },
     bio: [
-      'Dr. Farshana Kuniyil is a dedicated Ayurvedic physician with 7 years of clinical experience, committed to holistic, patient-centred care through the principles of Ayurveda.',
+      'Dr. Farshana Kuniyil is a dedicated Ayurvedic physician with **7 years** of clinical experience, committed to holistic, patient-centred care through the principles of Ayurveda.',
       'With a strong interest in traditional Ayurvedic healing, preventive medicine and holistic wellness, she focuses on understanding each patient’s health concerns and providing a personalised treatment approach.',
     ],
     interests: [
