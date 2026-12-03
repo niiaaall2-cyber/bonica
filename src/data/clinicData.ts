@@ -38,8 +38,19 @@ export interface Doctor {
 }
 
 export const doctors: Doctor[] = [
-  // TODO: add Dr. Jasla P's qualifications and bio once supplied by the clinic.
-  { id: 'jasla', name: 'Dr. Jasla P', role: 'Ayurvedic Physician', photo: '/team/dr-jasla-p.jpg', bio: [], interests: [] },
+  {
+    id: 'jasla',
+    name: 'Dr. Jasla P',
+    role: 'Ayurvedic Physician · Skin & Hair Care Specialist · Postnatal Care',
+    photo: '/team/dr-jasla-p.jpg',
+    bio: [
+      'Dr. Jasla is a qualified Ayurvedic physician with over 10 years of professional experience across various reputed medical institutions. With a special interest in skin and hair care, she is passionate about providing holistic, personalised Ayurvedic healthcare.',
+      'She believes in combining the wisdom of traditional Ayurveda with a patient-centred approach to support natural beauty, overall well-being and healthy living.',
+    ],
+    interests: ['Skin health', 'Hair and scalp care', 'Postnatal wellness'],
+    closing:
+      'With her experience, dedication and compassionate approach, Dr. Jasla is committed to helping each patient achieve long-term wellness through personalised Ayurvedic care.',
+  },
   {
     id: 'farshana',
     name: 'Dr. Farshana Kuniyil',
@@ -175,7 +186,6 @@ export interface Product {
   imageAlt: string;
 }
 
-// TODO: add the Vitamin C serum price when confirmed.
 export const products: Product[] = [
   {
     id: 'vitamin-c-serum',
@@ -184,6 +194,7 @@ export const products: Product[] = [
     subtitle: '10% Vitamin C',
     description: 'A lightweight daily face serum with 10% vitamin C.',
     size: '30 ml',
+    price: '₹240',
     image: '/products/vitamin-c-serum.jpg',
     imageAlt: 'Bonica 10% Vitamin C Face Serum in an amber dropper bottle',
   },
