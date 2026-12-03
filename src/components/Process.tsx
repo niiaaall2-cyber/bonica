@@ -78,6 +78,19 @@ export function Doctor({ onBook }: { onBook: () => void }) {
                   ))}
                 </div>
               )}
+              {d.interests.length > 0 && (
+                <div className="mt-6 max-w-md">
+                  <p className="eyebrow text-ink-soft">Areas of clinical interest</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {d.interests.map((x) => (
+                      <li key={x} className="rounded-full bg-sage px-3.5 py-1.5 text-[13px] text-forest">
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {d.closing && <p className="mt-6 max-w-md text-[16px] leading-relaxed text-ink-soft">{d.closing}</p>}
             </Reveal>
           ))}
         </ul>

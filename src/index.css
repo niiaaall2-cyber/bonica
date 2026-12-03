@@ -81,6 +81,17 @@
   }
 }
 
+/* Section reveal on scroll (see Reveal in ui.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
 /* Hero entrance: pure CSS so content always appears, even if scripts are slow */
 @keyframes bonica-rise { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes bonica-fade { from { opacity: 0; } to { opacity: 1; } }

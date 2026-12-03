@@ -1,13 +1,11 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 
 export const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Reveal({
   children,
   delay = 0,
-  y = 24,
-  className,
+  className = '',
   as = 'div',
 }: {
   children: React.ReactNode;
@@ -16,16 +14,31 @@ export function Reveal({
   className?: string;
   as?: 'div' | 'li' | 'p' | 'h2' | 'span';
 }) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as] as typeof motion.div;
+  // Scroll-in reveal driven by CSS: content becomes visible as soon as it nears the viewport,
+  // and is visible immediately where IntersectionObserver is unavailable.
+  const ref = React.useRef<HTMLElement>(null);
+  const [shown, setShown] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const Comp = as as React.ElementType;
   return (
-    <Comp
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 0.9, ease, delay }}
-    >
+    <Comp ref={ref} className={`reveal ${shown ? 'is-in' : ''} ${className}`} style={{ transitionDelay: `${delay}s` }}>
       {children}
     </Comp>
   );

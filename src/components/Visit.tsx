@@ -110,7 +110,7 @@ export function Footer() {
                 ['#approach', 'Approach'],
                 ['#treatments', 'Treatments'],
                 ['#doctor', 'Doctors'],
-                ['#apothecary', 'Apothecary'],
+                ['#apothecary', 'Products'],
                 ['#faq', 'FAQ'],
               ].map(([h, l]) => (
                 <li key={h}>

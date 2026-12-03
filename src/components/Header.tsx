@@ -8,7 +8,7 @@ const links = [
   { href: '#approach', label: 'Approach' },
   { href: '#treatments', label: 'Treatments' },
   { href: '#doctor', label: 'Doctors' },
-  { href: '#apothecary', label: 'Apothecary' },
+  { href: '#apothecary', label: 'Products' },
   { href: '#faq', label: 'FAQ' },
   { href: '#visit', label: 'Visit' },
 ];

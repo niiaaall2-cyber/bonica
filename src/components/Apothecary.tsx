@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { clinic, faqs, img, products, whatsappLink } from '../data/clinicData';
+import { clinic, faqs, products, whatsappLink } from '../data/clinicData';
 import { ArrowUpRight, Reveal, SectionLabel, ease } from './ui';
 
 export function Apothecary() {
@@ -9,31 +9,31 @@ export function Apothecary() {
       <div className="container-x">
         <div className="grid grid-cols-12 gap-x-5 gap-y-8">
           <div className="col-span-12 lg:col-span-3">
-            <SectionLabel index="06">Apothecary</SectionLabel>
+            <SectionLabel index="06">Products</SectionLabel>
           </div>
           <Reveal className="col-span-12 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:col-span-9">
             <h2 id="apothecary-title" className="display text-[clamp(2.3rem,4.6vw,4.25rem)]">
-              Made the <em>classical</em> way
+              Bonica <em>products</em>
             </h2>
             <p className="max-w-xs text-ink-soft leading-relaxed">
-              Oils, pastes and medicines dispensed at the clinic. Most are prescribed after consultation.
+              Skin and hair care from Bonica. Message us to order, or to ask which is right for you.
             </p>
           </Reveal>
         </div>
 
-        <ul className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
           {products.map((p, i) => (
             <Reveal as="li" key={p.id} delay={i * 0.06}>
               <a
-                href={whatsappLink(`Hello ${clinic.doctor}, I'd like to ask about ${p.name.toLowerCase()} at Bonica.`)}
+                href={whatsappLink(`Hello ${clinic.doctor}, I'd like to order / ask about the Bonica ${p.name} (${p.size}).`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block"
                 aria-label={`Ask about ${p.name} on WhatsApp`}
               >
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-bone">
+                <div className="relative aspect-[3/5] overflow-hidden rounded-[18px] bg-bone sm:aspect-[4/5]">
                   <img
-                    src={img(p.image, 800)}
+                    src={p.image}
                     alt={p.imageAlt}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.05]"
@@ -45,9 +45,17 @@ export function Apothecary() {
                     <ArrowUpRight />
                   </span>
                 </div>
-                <h3 className="display mt-5 text-[1.6rem]">{p.name}</h3>
+                <div className="mt-5 flex items-baseline justify-between gap-4">
+                  <h3 className="display text-[1.6rem]">{p.name}</h3>
+                  {p.price && <span className="shrink-0 text-[17px] font-medium">{p.price}</span>}
+                </div>
+                {p.subtitle && <p className="mt-1 text-[15px] text-forest">{p.subtitle}</p>}
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{p.description}</p>
-                <p className="eyebrow mt-4 text-forest">{p.note}</p>
+                <p className="eyebrow mt-4 flex items-center gap-2 text-ink-soft">
+                  <span>{p.size}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-forest">Order on WhatsApp</span>
+                </p>
               </a>
             </Reveal>
           ))}

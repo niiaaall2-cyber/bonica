@@ -27,9 +27,39 @@ export const clinic = {
 
 // TODO: add each doctor's role, qualifications and bio once supplied by the clinic (each is shown only when filled in).
 // bio: one or more short paragraphs, e.g. ['First paragraph.', 'Second paragraph.']
-export const doctors = [
-  { id: 'jasla', name: 'Dr. Jasla P', role: 'Ayurvedic Physician', photo: '/team/dr-jasla-p.jpg', bio: [] as string[] },
-  { id: 'farsana', name: 'Dr. Farsana', role: '', photo: '/team/dr-farsana.jpg', bio: [] as string[] },
+export interface Doctor {
+  id: string;
+  name: string;
+  role: string;
+  photo: string;
+  bio: string[];
+  interests: string[];
+  closing?: string;
+}
+
+export const doctors: Doctor[] = [
+  // TODO: add Dr. Jasla P's qualifications and bio once supplied by the clinic.
+  { id: 'jasla', name: 'Dr. Jasla P', role: 'Ayurvedic Physician', photo: '/team/dr-jasla-p.jpg', bio: [], interests: [] },
+  {
+    id: 'farshana',
+    name: 'Dr. Farshana Kuniyil',
+    role: 'BAMS · Ayurvedic Physician',
+    photo: '/team/dr-farsana.jpg',
+    bio: [
+      'Dr. Farshana Kuniyil is a dedicated Ayurvedic physician with 7 years of clinical experience, committed to holistic, patient-centred care through the principles of Ayurveda.',
+      'With a strong interest in traditional Ayurvedic healing, preventive medicine and holistic wellness, she focuses on understanding each patient’s health concerns and providing a personalised treatment approach.',
+    ],
+    interests: [
+      'Lifestyle disorders',
+      'Skin and hair conditions',
+      'Musculoskeletal and joint disorders',
+      'Digestive and gastrointestinal disorders',
+      'Women’s health and wellness',
+      'Preventive healthcare and lifestyle management',
+    ],
+    closing:
+      'She integrates classical Ayurvedic wisdom with a compassionate, practical approach, emphasising individualised treatment, healthy lifestyle practices and overall well-being.',
+  },
 ];
 
 export const whatsappLink = (text: string) =>
@@ -137,49 +167,46 @@ export interface Product {
   id: string;
   type: string;
   name: string;
+  subtitle?: string;
   description: string;
-  note: string;
+  size: string;
+  price?: string;
   image: string;
   imageAlt: string;
 }
 
-// TODO: replace generic names with the clinic's own formulation names where applicable.
+// TODO: add the Vitamin C serum price when confirmed.
 export const products: Product[] = [
   {
-    id: 'oils',
-    type: 'Hair & scalp',
-    name: 'Medicated oils',
-    description: 'Herbs slow-cooked into sesame or coconut oil by the classical Taila Paka method.',
-    note: 'Available at the clinic',
-    image: '1608571702600-5a5419d31475',
-    imageAlt: 'Amber glass dropper bottle on a marble surface',
-  },
-  {
-    id: 'lepas',
+    id: 'vitamin-c-serum',
     type: 'Skin',
-    name: 'Herbal face lepas',
-    description: 'Finely milled sandalwood, manjistha and lodhra, blended to suit your skin.',
-    note: 'Prescribed after consultation',
-    image: '1768729340164-7d83fe18384d',
-    imageAlt: 'Turmeric powder with dried roots',
+    name: 'Vitamin C Face Serum',
+    subtitle: '10% Vitamin C',
+    description: 'A lightweight daily face serum with 10% vitamin C.',
+    size: '30 ml',
+    image: '/products/vitamin-c-serum.jpg',
+    imageAlt: 'Bonica 10% Vitamin C Face Serum in an amber dropper bottle',
   },
   {
-    id: 'kashayams',
-    type: 'Internal',
-    name: 'Kashayams',
-    description: 'Concentrated herbal decoctions for inflammation, heat and blood purification.',
-    note: 'Prescription only',
-    image: '1590518563786-901882bf6f82',
-    imageAlt: 'Glass jar of dark herbal decoction',
+    id: 'varnyah',
+    type: 'Skin',
+    name: 'Varnyah',
+    subtitle: 'Varnyachoornam',
+    description: 'A classical Ayurvedic herbal powder for the skin.',
+    size: '50 g',
+    price: '₹180',
+    image: '/products/varnyah.jpg',
+    imageAlt: 'Bonica Varnyah herbal powder jar with saffron and flowers',
   },
   {
-    id: 'masks',
-    type: 'Hair & scalp',
-    name: 'Scalp packs',
-    description: 'Bhringraj, amla and brahmi, used in clinic or as guided treatments at home.',
-    note: 'Available at the clinic',
-    image: '1492552181161-62217fc3076d',
-    imageAlt: 'Oil being poured into a stone mortar of herbs',
+    id: 'hair-growth-serum',
+    type: 'Hair',
+    name: 'Hair Growth Serum',
+    description: 'With rosemary, bhringaraj, Anagain™, Procapil™, hibiscus and brahmi.',
+    size: '200 ml',
+    price: '₹599',
+    image: '/products/hair-growth-serum.jpg',
+    imageAlt: 'Bonica Hair Growth Serum bottle and box with rosemary and hibiscus',
   },
 ];
 
