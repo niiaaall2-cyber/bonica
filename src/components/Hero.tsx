@@ -38,8 +38,8 @@ export function Hero({ onBook }: { onBook: () => void }) {
 
           <div className="anim-fade-up mt-auto pt-10 lg:pt-14" style={{ animationDelay: '0.55s' }}>
             <p className="max-w-[30rem] text-[17px] leading-relaxed text-ink-soft md:text-lg">
-              Bonica is an Ayurvedic clinic for skin and hair. We look past the symptom to what is causing it, then treat
-              both — with classical medicine, in-clinic therapy and a plan made for you.
+              Bonica is an aesthetic and Ayurvedic clinic in Kottakkal. We bring together modern facial treatments and classical
+              Ayurvedic therapies — with care planned around you.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" onClick={onBook} className="max-sm:w-full">
@@ -88,8 +88,8 @@ export function Hero({ onBook }: { onBook: () => void }) {
       <div className="container-x">
         <dl className="grid grid-cols-1 border-t border-ink/10 sm:grid-cols-3">
           {[
-            ['Specialism', 'Skin, hair & scalp'],
-            ['Method', 'Classical Ayurveda'],
+            ['Specialism', 'Skin, hair & wellness'],
+            ['Approach', 'Aesthetics + Ayurveda'],
             ['Hours', `${clinic.hours}, by appointment`],
           ].map(([k, v], i) => (
             <div

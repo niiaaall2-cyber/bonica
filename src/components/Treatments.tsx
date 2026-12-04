@@ -1,11 +1,91 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { img, treatments } from '../data/clinicData';
-import { Arrow, Reveal, SectionLabel, ease } from './ui';
+import { img, treatmentCategories, type TreatmentCategory } from '../data/clinicData';
+import { Arrow, Reveal, SectionLabel } from './ui';
+
+const src = (image: string, w: number) => (image.startsWith('/') ? image : img(image, w));
+
+function BookLink({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group inline-flex items-center gap-1.5 border-b border-ink/30 pb-0.5 text-[14px] font-medium transition-colors hover:border-forest hover:text-forest"
+    >
+      {label} <Arrow className="h-3.5 w-3.5" />
+    </button>
+  );
+}
+
+function ListPanel({ cat, onBook }: { cat: TreatmentCategory; onBook: (topic: string) => void }) {
+  return (
+    <div className="grid grid-cols-12 gap-x-5 gap-y-10">
+      <div className="col-span-12 lg:col-span-5">
+        <div className="aspect-[16/10] overflow-hidden rounded-[18px] bg-bone lg:sticky lg:top-28 lg:aspect-[4/5]">
+          <img src={src(cat.image, 1200)} alt={cat.imageAlt} loading="lazy" className="h-full w-full object-cover" />
+        </div>
+      </div>
+      <ol className="col-span-12 border-t border-ink lg:col-span-6 lg:col-start-7">
+        {cat.items.map((t, i) => (
+          <li key={t.name} className="grid grid-cols-[2rem_1fr] gap-x-4 border-b border-ink/12 py-7 md:grid-cols-[3rem_1fr]">
+            <span className="eyebrow pt-2 text-ink-soft">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 className="display text-[1.6rem] md:text-[2rem]">{t.name}</h3>
+              <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-ink-soft">{t.description}</p>
+              <div className="mt-4">
+                <BookLink label="Book this" onClick={() => onBook(`${cat.title} — ${t.name}`)} />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function GridPanel({ cat, onBook }: { cat: TreatmentCategory; onBook: (topic: string) => void }) {
+  const withImage = cat.items.filter((t) => t.image);
+  const without = cat.items.filter((t) => !t.image);
+  return (
+    <>
+      <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {withImage.map((t) => (
+          <li key={t.name}>
+            <button type="button" onClick={() => onBook(`${cat.title} — ${t.name}`)} className="group block w-full text-left">
+              <div className="aspect-[11/10] overflow-hidden rounded-[18px] bg-bone">
+                <img
+                  src={src(t.image!, 900)}
+                  alt={t.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="mt-5 flex items-baseline justify-between gap-4">
+                <h3 className="display text-[1.6rem]">{t.name}</h3>
+                <span className="text-[13px] font-medium text-forest opacity-0 transition-opacity group-hover:opacity-100">Book →</span>
+              </div>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{t.description}</p>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {without.map((t) => (
+        <div key={t.name} className="mt-12 flex flex-col gap-5 rounded-[18px] bg-bone p-7 md:flex-row md:items-center md:justify-between md:p-9">
+          <div className="max-w-2xl">
+            <h3 className="display text-[1.8rem]">{t.name}</h3>
+            <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">{t.description}</p>
+          </div>
+          <div className="shrink-0">
+            <BookLink label="Book this" onClick={() => onBook(`${cat.title} — ${t.name}`)} />
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
 
 export function Treatments({ onBook }: { onBook: (topic: string) => void }) {
   const [active, setActive] = useState(0);
-  const current = treatments[active];
+  const cat = treatmentCategories[active];
 
   return (
     <section id="treatments" className="pt-28 md:pt-40" aria-labelledby="treatments-title">
@@ -16,112 +96,44 @@ export function Treatments({ onBook }: { onBook: (topic: string) => void }) {
           </div>
           <Reveal className="col-span-12 flex flex-col justify-between gap-6 md:flex-row md:items-end lg:col-span-9">
             <h2 id="treatments-title" className="display text-[clamp(2.3rem,4.6vw,4.25rem)]">
-              Four ways <em>we help</em>
+              What we <em>offer</em>
             </h2>
             <p className="max-w-xs text-ink-soft leading-relaxed">
-              Most patients combine two or more. Your consultation decides which, and in what order.
+              Modern aesthetic treatments and classical Ayurveda, under one roof. Not sure where to start? Book a
+              consultation.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-12 gap-x-5 md:mt-20">
-          {/* Sticky image (desktop) */}
-          <div className="relative hidden lg:col-span-5 lg:block">
-            <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[18px] bg-bone">
-              <AnimatePresence initial={false}>
-                <motion.img
-                  key={current.id}
-                  src={img(current.image, 1200)}
-                  alt={current.imageAlt}
-                  initial={{ opacity: 0, scale: 1.06 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.9, ease }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </AnimatePresence>
-              <div className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium backdrop-blur">
-                {String(active + 1).padStart(2, '0')} / {String(treatments.length).padStart(2, '0')}
-              </div>
-            </div>
-          </div>
+        <div
+          role="tablist"
+          aria-label="Treatment categories"
+          className="-mx-5 mt-12 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:mt-16 md:px-0 [scrollbar-width:none]"
+        >
+          {treatmentCategories.map((c, i) => {
+            const on = i === active;
+            return (
+              <button
+                key={c.id}
+                role="tab"
+                id={`tab-${c.id}`}
+                aria-selected={on}
+                aria-controls={`panel-${c.id}`}
+                onClick={() => setActive(i)}
+                className={`flex shrink-0 items-center gap-2.5 rounded-full border px-5 py-3 text-[15px] font-medium transition-colors ${
+                  on ? 'border-ink bg-ink text-white' : 'border-ink/15 text-ink hover:border-ink'
+                }`}
+              >
+                {c.title}
+                <span className={`rounded-full px-2 py-0.5 text-[12px] ${on ? 'bg-white/15' : 'bg-bone text-ink-soft'}`}>{c.items.length}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-5 text-[15px] text-ink-soft">{cat.summary}</p>
 
-          {/* Accordion */}
-          <ul className="col-span-12 border-t border-ink lg:col-span-6 lg:col-start-7">
-            {treatments.map((t, i) => {
-              const open = i === active;
-              return (
-                <li key={t.id} className="border-b border-ink/12">
-                  <h3>
-                    <button
-                      type="button"
-                      onClick={() => setActive(i)}
-                      aria-expanded={open}
-                      aria-controls={`t-${t.id}`}
-                      className="group flex w-full items-start gap-5 py-7 text-left md:gap-8"
-                    >
-                      <span className={`eyebrow mt-3 w-6 shrink-0 transition-colors ${open ? 'text-forest' : 'text-ink-soft'}`}>
-                        0{i + 1}
-                      </span>
-                      <span className="flex-1">
-                        <span className={`display block text-[1.9rem] transition-colors md:text-[2.5rem] ${open ? 'text-ink' : 'text-ink/40 group-hover:text-ink'}`}>
-                          {t.title}
-                        </span>
-                        <span className="mt-2 block text-[15px] text-ink-soft">{t.summary}</span>
-                      </span>
-                      <span
-                        className={`mt-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
-                          open ? 'rotate-45 border-ink bg-ink text-white' : 'border-ink/15 text-ink group-hover:border-ink'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5">
-                          <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                        </svg>
-                      </span>
-                    </button>
-                  </h3>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div
-                        id={`t-${t.id}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.6, ease }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pb-9 md:pl-14">
-                          <div className="mb-6 aspect-[16/10] overflow-hidden rounded-[14px] lg:hidden">
-                            <img src={img(t.image, 900)} alt={t.imageAlt} loading="lazy" className="h-full w-full object-cover" />
-                          </div>
-                          <p className="text-[17px] leading-relaxed">{t.body}</p>
-                          <div className="mt-6 rounded-[14px] bg-bone p-5">
-                            <p className="eyebrow text-ink-soft">The Ayurvedic method</p>
-                            <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{t.method}</p>
-                          </div>
-                          <ul className="mt-6 flex flex-wrap gap-2">
-                            {t.includes.map((x) => (
-                              <li key={x} className="rounded-full border border-ink/12 px-3.5 py-1.5 text-[13px]">
-                                {x}
-                              </li>
-                            ))}
-                          </ul>
-                          <button
-                            type="button"
-                            onClick={() => onBook(t.title)}
-                            className="group mt-8 inline-flex items-center gap-2 border-b border-ink pb-1 text-[15px] font-medium transition-colors hover:border-forest hover:text-forest"
-                          >
-                            Book {t.title.toLowerCase()} <Arrow />
-                          </button>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            })}
-          </ul>
+        <div key={cat.id} id={`panel-${cat.id}`} role="tabpanel" aria-labelledby={`tab-${cat.id}`} className="anim-fade-up mt-10 md:mt-14">
+          {cat.id === 'ayurveda' ? <GridPanel cat={cat} onBook={onBook} /> : <ListPanel cat={cat} onBook={onBook} />}
         </div>
       </div>
     </section>

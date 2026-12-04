@@ -10,12 +10,17 @@ export const img = (id: string, w = 1600) =>
 export const clinic = {
   name: 'Bonica',
   fullName: 'Bonica Aesthetic Clinic',
-  descriptor: 'Ayurvedic Skin & Hair Clinic',
+  descriptor: 'Aesthetic & Ayurvedic Clinic',
   doctor: 'Dr. Jasla P',
   doctorRole: 'Ayurvedic Physician',
   phone: '+919847291010',
   phoneDisplay: '+91 98472 91010',
+  phone2: '+919895036577',
+  phone2Display: '+91 98950 36577',
   whatsapp: '919847291010',
+  // Handle from the clinic brochure (same on Instagram, Facebook and X)
+  instagram: 'https://www.instagram.com/bonica_aesthetic_clinic/',
+  socialHandle: '@bonica_aesthetic_clinic',
   email: 'bonicaaestheticclinic@gmail.com',
   hours: 'Monday – Saturday',
   hoursNote: 'By appointment only',
@@ -91,71 +96,149 @@ export const images = {
 export const concerns = {
   skin: [
     'Acne and breakouts',
-    'Pigmentation and melasma',
-    'Eczema and dermatitis',
-    'Dull, uneven texture',
-    'Early signs of ageing',
+    'Acne scars and marks',
+    'Pigmentation and sun damage',
+    'Open pores and blackheads',
+    'Dull, uneven skin tone',
+    'Fine lines and early ageing',
   ],
   hair: [
     'Hair fall and thinning',
     'Dandruff and itchy scalp',
-    'Premature greying',
-    'Dry or flaking scalp',
-    'Shedding after stress or illness',
+    'Dry, frizzy or damaged hair',
+    'Oily scalp',
+    'Weak, slow-growing hair',
   ],
 };
 
-export interface Treatment {
+export interface TreatmentItem {
+  name: string;
+  description: string;
+  image?: string;
+}
+
+export interface TreatmentCategory {
   id: string;
   title: string;
   summary: string;
-  body: string;
-  method: string;
-  includes: string[];
   image: string;
   imageAlt: string;
+  items: TreatmentItem[];
 }
 
-export const treatments: Treatment[] = [
+// Source: Bonica clinic brochure. Descriptions are kept factual and free of guaranteed results.
+export const treatmentCategories: TreatmentCategory[] = [
   {
-    id: 'consultation',
-    title: 'Consultation',
-    summary: 'Where every plan starts.',
-    body: 'A one-to-one appointment with Dr. Jasla P. We look at your skin or scalp, but also at sleep, digestion, diet, stress and medical history — the things that usually decide whether a treatment works.',
-    method: 'Prakriti (constitution) and Vikriti (current imbalance) assessment, pulse examination and a review of your daily routine.',
-    includes: ['Constitution assessment', 'Diet & routine guidance', 'Prescription, if needed'],
-    image: '1785248197578-62b9b9ef2338',
-    imageAlt: 'Wooden cabinet of glass jars filled with dried herbs',
-  },
-  {
-    id: 'skin',
-    title: 'Skin therapy',
-    summary: 'For acne, pigmentation, eczema and dull skin.',
-    body: 'Topical treatments and internal medicines prescribed together, so the skin is calmed on the surface while the cause is addressed underneath. No bleaching agents, no aggressive peels.',
-    method: 'Herbal lepas (medicated pastes), herbal steam and classical oils, paired with blood-purifying internal formulations.',
-    includes: ['Herbal lepas', 'Herbal steam', 'Classical oils', 'Internal medicines'],
-    image: '1693004927824-f2623bbedc8b',
-    imageAlt: 'Close-up of a woman applying cream to her cheek',
+    id: 'face',
+    title: 'Face & skin',
+    summary: 'Professional facial treatments for clearer, smoother, healthier-looking skin.',
+    image: '/treatments/hydrafacial.jpg',
+    imageAlt: 'Hydrafacial treatment being performed on a client',
+    items: [
+      {
+        name: 'Hydrafacial',
+        description:
+          'Cleanses, exfoliates and hydrates the skin with nourishing serums. Helps unclog pores and improve the look of dullness, uneven tone, acne marks and fine lines — with no downtime.',
+      },
+      {
+        name: 'Chemical peel',
+        description:
+          'Gently removes the outer layer of dull, stressed skin to reveal fresher skin beneath. The strength is chosen for your skin, and peels can help with uneven tone, sun damage and acne scars.',
+      },
+      {
+        name: 'Galvanic facial',
+        description:
+          'A non-invasive facial that uses a mild electric current to carry skincare ingredients deeper into the skin. Cleanses, hydrates and refreshes, and is suitable for most skin types — including acne-prone skin.',
+      },
+      {
+        name: 'Laser skin facial',
+        description:
+          'A gentle laser facial that targets sun spots, enlarged pores and dullness for brighter, more even-looking skin.',
+      },
+      {
+        name: 'Microdermabrasion',
+        description:
+          'A non-surgical exfoliation that lifts away dead skin cells, leaving the surface smoother and softer. Can help with marks, scars and sun damage.',
+      },
+      {
+        name: 'Acne care',
+        description:
+          'Acne is one of the most common skin concerns and is often linked to hormones, diet, stress and genetics. We assess the cause and plan treatment for both active acne and the marks it leaves.',
+      },
+    ],
   },
   {
     id: 'hair',
-    title: 'Hair & scalp therapy',
-    summary: 'For hair fall, dandruff, greying and scalp conditions.',
-    body: 'Hair problems are rarely just about the hair. We treat the scalp directly and support the body from within, with a plan you can keep up at home between visits.',
-    method: 'Shiro-abhyanga (medicated oil head massage), herbal scalp packs and internal rejuvenating medicines.',
-    includes: ['Medicated oil head massage', 'Herbal scalp packs', 'Internal medicines'],
+    title: 'Hair & scalp',
+    summary: 'Ayurvedic and natural treatments to strengthen hair and care for the scalp.',
     image: '1747398690600-ffe8ecda9df1',
     imageAlt: 'A wooden comb drawn through long dark hair',
+    items: [
+      {
+        name: 'Leech therapy for hair fall',
+        description:
+          'A traditional Ayurvedic therapy that improves blood circulation in thinning areas of the scalp, helping deliver nutrients that support stronger hair follicles.',
+      },
+      {
+        name: 'Herbal hair packs',
+        description:
+          'Packs made with herbs such as amla and bhringraj — long valued in Ayurveda for supporting healthy hair and reducing hair fall.',
+      },
+      {
+        name: 'Hair masks & deep conditioning',
+        description:
+          'Concentrated treatments that nourish hair more deeply than regular conditioners, chosen for your hair type — dry, oily, frizzy, damaged or dandruff-prone.',
+      },
+      {
+        name: 'Henna treatment',
+        description:
+          'Pure henna to soften and condition the hair naturally, without roughening or stripping the cuticle.',
+      },
+    ],
   },
   {
-    id: 'medicines',
-    title: 'Ayurvedic medicines',
-    summary: 'Classical formulations, prescribed and dispensed here.',
-    body: 'Lasting change in skin and hair usually needs support from within. Medicines are prescribed after consultation and adjusted as you progress.',
-    method: 'Classical kashayams, arishtams, ghritams and churnams, prepared according to the Ayurvedic pharmacopoeia.',
-    includes: ['Kashayams', 'Arishtams', 'Ghritams', 'Churnams'],
-    image: '1768729340804-dd94f6dd612e',
-    imageAlt: 'Hands grinding ingredients in a small bowl',
+    id: 'ayurveda',
+    title: 'Ayurvedic therapies',
+    summary: 'Classical Kerala therapies for relaxation, recovery and overall well-being.',
+    image: '/treatments/abhyangam.jpg',
+    imageAlt: 'Abhyangam oil massage',
+    items: [
+      {
+        name: 'Abhyangam',
+        description: 'A full-body massage with warm herbal oils.',
+        image: '/treatments/abhyangam.jpg',
+      },
+      {
+        name: 'Shirodhara',
+        description: 'A steady stream of warm medicated oil poured over the forehead — deeply calming.',
+        image: '/treatments/shirodhara.jpg',
+      },
+      {
+        name: 'Navara Kizhi',
+        description: 'Massage with warm poultices of navara rice cooked in milk and herbs.',
+        image: '/treatments/navara-kizhi.jpg',
+      },
+      {
+        name: 'Pizhichil',
+        description: 'Warm medicated oil poured over the body with a gentle, rhythmic massage.',
+        image: '/treatments/pizhichil.jpg',
+      },
+      {
+        name: 'Elakizhi',
+        description: 'Massage with warm poultices of fresh medicinal leaves.',
+        image: '/treatments/elakizhi.jpg',
+      },
+      {
+        name: 'Naranga Kizhi',
+        description: 'Massage with warm poultices of lemon and herbs.',
+        image: '/treatments/naranga-kizhi.jpg',
+      },
+      {
+        name: 'Hijama (cupping) therapy',
+        description:
+          'An ancient therapy in which cups create gentle suction on the skin. People choose it for pain and inflammation relief, relaxation and well-being.',
+      },
+    ],
   },
 ];
 
@@ -227,23 +310,23 @@ export const products: Product[] = [
 
 export const faqs = [
   {
-    q: 'Do I need a consultation before starting treatment?',
-    a: 'Yes. Every treatment and medicine at Bonica is prescribed for the individual, so the first step is always a consultation with Dr. Jasla P.',
+    q: 'Which treatment is right for me?',
+    a: 'We recommend starting with a consultation. Your skin, hair or health concern is assessed first, so the treatment you receive suits you.',
+  },
+  {
+    q: 'Do you offer both aesthetic treatments and Ayurveda?',
+    a: 'Yes. Alongside classical Ayurvedic therapies, we offer modern facial treatments such as Hydrafacial, chemical peels, galvanic facials, laser skin facials and microdermabrasion.',
   },
   {
     q: 'How soon will I see results?',
-    a: 'Results vary from person to person. Dr. Jasla P will discuss what to expect for your concern at your consultation.',
+    a: 'Results vary from person to person and depend on the treatment. The doctor will discuss what to expect for your concern at your consultation.',
   },
   {
     q: 'Can I take Ayurvedic medicines alongside my current medication?',
     a: 'Please tell us about any medicines you are currently taking during your consultation, so your treatment can be planned safely.',
   },
   {
-    q: 'Do you use chemical peels or bleaching agents?',
-    a: 'No. Treatments use herbal pastes, medicated oils and classical formulations only.',
-  },
-  {
     q: 'How do I book?',
     a: 'Send a request through this site, message us on WhatsApp or call. We will confirm a time with you directly.',
   },
-];
+]

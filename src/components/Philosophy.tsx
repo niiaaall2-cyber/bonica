@@ -53,8 +53,8 @@ export function Philosophy() {
 
 export function Concerns({ onBook }: { onBook: (topic: string) => void }) {
   const groups = [
-    { title: 'Skin', topic: 'Skin therapy', items: concerns.skin },
-    { title: 'Hair & scalp', topic: 'Hair & scalp therapy', items: concerns.hair },
+    { title: 'Skin', topic: 'Face & skin', items: concerns.skin },
+    { title: 'Hair & scalp', topic: 'Hair & scalp', items: concerns.hair },
   ];
   return (
     <section className="pt-28 md:pt-40" aria-labelledby="concerns-title">

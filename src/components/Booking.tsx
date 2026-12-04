@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { clinic, treatments, whatsappLink } from '../data/clinicData';
+import { clinic, treatmentCategories, whatsappLink } from '../data/clinicData';
 import { Arrow, Button, WhatsAppIcon, ease } from './ui';
 
-const topics = [...treatments.map((t) => t.title), 'Not sure yet'];
+const topics = ['Consultation', ...treatmentCategories.map((c) => c.title), 'Not sure yet'];
 const times = ['Morning', 'Afternoon', 'Evening', 'Any time'];
 
 const field =
