@@ -121,6 +121,7 @@ export interface TreatmentCategory {
   id: string;
   title: string;
   summary: string;
+  note?: string;
   image: string;
   imageAlt: string;
   items: TreatmentItem[];
@@ -200,13 +201,14 @@ export const treatmentCategories: TreatmentCategory[] = [
     id: 'ayurveda',
     title: 'Ayurvedic therapies',
     summary: 'Classical Kerala therapies for relaxation, recovery and overall well-being.',
-    image: '/treatments/abhyangam.jpg',
+    note: 'Panchakarma, yoga and meditation are also available — ask us for details.',
+    image: '1544161515-4ab6ce6db874',
     imageAlt: 'Abhyangam oil massage',
     items: [
       {
         name: 'Abhyangam',
         description: 'A full-body massage with warm herbal oils.',
-        image: '/treatments/abhyangam.jpg',
+        image: '1544161515-4ab6ce6db874',
       },
       {
         name: 'Shirodhara',

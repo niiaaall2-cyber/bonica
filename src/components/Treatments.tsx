@@ -79,6 +79,12 @@ function GridPanel({ cat, onBook }: { cat: TreatmentCategory; onBook: (topic: st
           </div>
         </div>
       ))}
+      {cat.note && (
+        <p className="mt-8 flex items-center gap-3 text-[15px] text-ink-soft">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-leaf" aria-hidden="true" />
+          {cat.note}
+        </p>
+      )}
     </>
   );
 }
