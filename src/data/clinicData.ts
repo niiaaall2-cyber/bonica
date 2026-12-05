@@ -1,223 +1,334 @@
 /**
- * Bonica Aesthetic Clinic - Master Data Configuration
- * Centralized data structure for Dr. Jasla P and clinic management.
- * All client details, treatment listings, and apothecary items are maintained here.
+ * Bonica — site content.
+ * Everything the clinic may want to edit lives in this file.
+ * Fields marked TODO are left empty on purpose: the UI hides them until real details are supplied.
  */
 
-export interface ClinicInfo {
-  name: string;
-  tagline: string;
-  doctor: string;
-  doctorRole: string;
-  specialization: string;
-  phone: string;
-  phoneFormatted: string;
-  whatsappNumber: string;
-  whatsappLink: string;
-  emailPlaceholder: string;
-  addressPlaceholder: string;
-  consultationHours: string;
-  googleMapsQueryUrl: string;
-}
+export const img = (id: string, w = 1600) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
-export const clinicInfo: ClinicInfo = {
-  name: "Bonica Aesthetic Clinic",
-  tagline: "Ayurvedic Skin & Hair Care",
-  doctor: "Dr. Jasla P",
-  doctorRole: "Ayurvedic Physician & Aesthetic Practitioner",
-  specialization: "Ayurvedic Skin & Hair Care",
-  phone: "+919847291010",
-  phoneFormatted: "+91 98472 91010",
-  whatsappNumber: "9847291010",
-  whatsappLink: "https://wa.me/919847291010",
-  emailPlaceholder: "bonicaclinic@gmail.com", // [CLIENT: Update with official email address]
-  addressPlaceholder: "Bonica Aesthetic Clinic, [Confirmed Clinic Street Address, Landmark & City to be provided by client]",
-  consultationHours: "Monday – Saturday: By Prior Appointment",
-  googleMapsQueryUrl: "https://maps.google.com/?q=Bonica+Aesthetic+Clinic",
+export const clinic = {
+  name: 'Bonica',
+  fullName: 'Bonica Aesthetic Clinic',
+  descriptor: 'Aesthetic & Ayurvedic Clinic',
+  doctor: 'Dr. Jasla P',
+  doctorRole: 'Ayurvedic Physician',
+  phone: '+919847291010',
+  phoneDisplay: '+91 98472 91010',
+  phone2: '+919895036577',
+  phone2Display: '+91 98950 36577',
+  whatsapp: '919847291010',
+  // Handle from the clinic brochure (same on Instagram, Facebook and X)
+  instagram: 'https://www.instagram.com/bonica_aesthetic_clinic/',
+  socialHandle: '@bonica_aesthetic_clinic',
+  email: 'bonicaaestheticclinic@gmail.com',
+  hours: 'Monday – Saturday',
+  hoursNote: 'By appointment only',
+  address: 'SkyMall, Edarikode, Kottakkal, Keralam 676501',
+  mapsUrl: 'https://maps.app.goo.gl/NsF7UK16GLdip1fDA',
+  // TODO: add credentials once confirmed by Dr. Jasla P, e.g. ['BAMS', 'Reg. No. 12345 — TCMC']
+  credentials: [] as string[],
 };
 
-export interface ServiceItem {
-  id: string;
-  category: "Skin Care" | "Hair Care" | "Internal Wellness" | "Consultation";
-  title: string;
-  subtitle: string;
-  description: string;
-  ayurvedicApproach: string;
-  targetConcerns: string[];
-  isPlaceholderDataNote?: boolean;
-}
-
-export const initialServices: ServiceItem[] = [
-  {
-    id: "ayurvedic-skin-therapy",
-    category: "Skin Care",
-    title: "Ayurvedic Skin Care & Complexion Therapy",
-    subtitle: "Customized botanical protocols for dermatological harmony",
-    description: "Holistic topical and internal skin therapies tailored to restore the natural dermal barrier, calm systemic inflammation, and restore natural radiance.",
-    ayurvedicApproach: "Rooted in Vata-Pitta-Kapha diagnostic assessment (Prakriti & Vikriti), utilizing traditional medicinal lepas (herbal pastes), herbal steams, and classical oil preparations.",
-    targetConcerns: [
-      "Acne & Blemish Management",
-      "Hyperpigmentation & Melasma",
-      "Eczema & Dermatitis Support",
-      "Early Ageing & Dermal Elasticity",
-      "Dull & Depleted Skin Texture"
-    ]
-  },
-  {
-    id: "ayurvedic-hair-therapy",
-    category: "Hair Care",
-    title: "Trichology & Ayurvedic Scalp Restoration",
-    subtitle: "Deep follicular nourishment through authentic classical formulations",
-    description: "Targeted scalp conditioning and hair restoration addressing hair thinning, premature greying, and scalp health through herbalized medicated oils and traditional therapies.",
-    ayurvedicApproach: "Combines Shiro-abhyanga (medicinal oil head massage), custom herbal scalp packs (Thala pothichil/Lepas), and classical internal rejuvenators to pacify aggravated Pitta and Vata at the hair root.",
-    targetConcerns: [
-      "Chronic Hair Fall & Thinning",
-      "Dandruff & Scalp Irritation",
-      "Premature Greying Support",
-      "Scalp Dryness & Psoriasis",
-      "Post-Stress Follicular Weakness"
-    ]
-  },
-  {
-    id: "clinical-prakriti-consultation",
-    category: "Consultation",
-    title: "In-Depth Ayurvedic Clinical Consultation",
-    subtitle: "One-on-one diagnostic consultation with Dr. Jasla P",
-    description: "A comprehensive clinical evaluation analyzing your biological constitution (Prakriti), current systemic imbalances (Vikriti), lifestyle patterns, and digestive fire (Agni).",
-    ayurvedicApproach: "Traditional Nadi (pulse), Rogi Pariksha (patient examination), and dietary review to formulate a personalized skin and hair healing blueprint.",
-    targetConcerns: [
-      "Individual Constitution Analysis",
-      "Personalized Diet & Dinacharya Plan",
-      "Custom Herbal Prescription Blueprint",
-      "Long-term Preventive Care"
-    ]
-  },
-  {
-    id: "botanical-internal-medicines",
-    category: "Internal Wellness",
-    title: "Classical Ayurvedic Medicines & Formulations",
-    subtitle: "Authentic pharmacy-grade preparations for internal purification",
-    description: "Because genuine skin and hair wellness originates from deep within, the clinic dispenses authentic Ayurvedic medicines to support blood purification (Rakta Shodhana) and liver metabolism.",
-    ayurvedicApproach: "Certified classical Arishtas, Kashayams, Ghritams, and Churnams prepared in accordance with classical Ayurvedic pharmacopoeia.",
-    targetConcerns: [
-      "Rakta Dushti (Blood Purification)",
-      "Gut Microbiome & Agni Balance",
-      "Hormonal Equilibrium",
-      "Stress & Pitta Moderation"
-    ]
-  }
-];
-
-export interface ProductItem {
+// TODO: add each doctor's role, qualifications and bio once supplied by the clinic (each is shown only when filled in).
+// bio: one or more short paragraphs, e.g. ['First paragraph.', 'Second paragraph.']
+export interface Doctor {
   id: string;
   name: string;
-  category: "Skin Elixir" | "Scalp & Hair" | "Classical Medicine" | "Specialty Lepa";
-  classification: string;
-  shortDescription: string;
-  usageContext: string;
-  availability: string;
-  placeholderNotice?: string;
+  role: string;
+  photo: string;
+  bio: string[];
+  interests: string[];
+  closing?: string;
+  /** Years of experience shown as a badge on the portrait, e.g. { years: 10, plus: true } */
+  experience?: { years: number; plus?: boolean };
 }
 
-export const initialProducts: ProductItem[] = [
+export const doctors: Doctor[] = [
   {
-    id: "ayurvedic-medicated-oils",
-    name: "Classical Medicated Hair & Scalp Oils",
-    category: "Scalp & Hair",
-    classification: "Authentic Ayurvedic Formulation",
-    shortDescription: "Hand-crafted medicated oils prepared with active herbs boiled in sesame or coconut base according to traditional Taila Paka Vidhi.",
-    usageContext: "Prescribed for nocturnal scalp nourishment, root strengthening, and tension release.",
-    availability: "Available at Clinic Dispensing Pharmacy",
-    placeholderNotice: "[Client product catalog item: Replace with specific brand or clinic formulation name]"
+    id: 'jasla',
+    name: 'Dr. Jasla P',
+    role: 'Ayurvedic Physician · Skin & Hair Care Specialist · Postnatal Care',
+    photo: '/team/dr-jasla-p.jpg',
+    experience: { years: 10, plus: true },
+    bio: [
+      'Dr. Jasla is a qualified Ayurvedic physician with **over 10 years** of professional experience across various reputed medical institutions. With a special interest in skin and hair care, she is passionate about providing holistic, personalised Ayurvedic healthcare.',
+      'She believes in combining the wisdom of traditional Ayurveda with a patient-centred approach to support natural beauty, overall well-being and healthy living.',
+    ],
+    interests: ['Skin health', 'Hair and scalp care', 'Postnatal wellness'],
+    closing:
+      'With her experience, dedication and compassionate approach, Dr. Jasla is committed to helping each patient achieve long-term wellness through personalised Ayurvedic care.',
   },
   {
-    id: "botanical-skin-lepas",
-    name: "Herbal Facial Lepas & Dermal Powders",
-    category: "Skin Elixir",
-    classification: "Purifying Botanical Blend",
-    shortDescription: "Micro-ground herbal powders containing sandalwood, manjistha, lodhra, and medicinal botanicals for active dermal application.",
-    usageContext: "Custom blended with rose water, honey, or medicated milk according to individual skin condition.",
-    availability: "Prescribed Post-Consultation",
-    placeholderNotice: "[Client product catalog item: Replace with specific clinic formulation name]"
+    id: 'farshana',
+    name: 'Dr. Farshana Kuniyil',
+    role: 'BAMS · Ayurvedic Physician',
+    photo: '/team/dr-farsana.jpg',
+    experience: { years: 7 },
+    bio: [
+      'Dr. Farshana Kuniyil is a dedicated Ayurvedic physician with **7 years** of clinical experience, committed to holistic, patient-centred care through the principles of Ayurveda.',
+      'With a strong interest in traditional Ayurvedic healing, preventive medicine and holistic wellness, she focuses on understanding each patient’s health concerns and providing a personalised treatment approach.',
+    ],
+    interests: [
+      'Lifestyle disorders',
+      'Skin and hair conditions',
+      'Musculoskeletal and joint disorders',
+      'Digestive and gastrointestinal disorders',
+      'Women’s health and wellness',
+      'Preventive healthcare and lifestyle management',
+    ],
+    closing:
+      'She integrates classical Ayurvedic wisdom with a compassionate, practical approach, emphasising individualised treatment, healthy lifestyle practices and overall well-being.',
   },
-  {
-    id: "classical-internal-kashayams",
-    name: "Herbal Decoctions & Classical Kashayams",
-    category: "Classical Medicine",
-    classification: "Internal Ayurvedic Medicine",
-    shortDescription: "Concentrated aqueous herbal extracts addressing chronic skin heat, blood toxification, and systemic inflammation.",
-    usageContext: "Administered internally under clinical supervision of Dr. Jasla P.",
-    availability: "Dispensed on Clinical Prescription",
-    placeholderNotice: "[Client product catalog item: Replace with specific classical medicine name]"
-  },
-  {
-    id: "restorative-scalp-treatments",
-    name: "Bespoke Herbal Scalp & Hair Masks",
-    category: "Specialty Lepa",
-    classification: "Nourishing Trichology Blend",
-    shortDescription: "Herbal compounds infused with Bhringraj, Amla, Brahmi, and botanical conditioners to restore scalp vitality.",
-    usageContext: "Applied as in-clinic or guided home therapeutic treatments.",
-    availability: "Available at Clinic",
-    placeholderNotice: "[Client product catalog item: Replace with specific formulation name]"
-  }
 ];
 
-export interface GalleryItem {
+export const whatsappLink = (text: string) =>
+  `https://wa.me/${clinic.whatsapp}?text=${encodeURIComponent(text)}`;
+
+export const images = {
+  hero: '1767884022240-b91fb555495a',
+  heroAlt: 'Woman with eyes closed, touching her face in warm natural light',
+  leaf: '1561058123-af961c9cfb94',
+  doctor: '1765691622563-a57c825c8223',
+  closing: '1768729340804-dd94f6dd612e',
+};
+
+export const concerns = {
+  skin: [
+    'Acne and breakouts',
+    'Acne scars and marks',
+    'Pigmentation and sun damage',
+    'Open pores and blackheads',
+    'Dull, uneven skin tone',
+    'Fine lines and early ageing',
+  ],
+  hair: [
+    'Hair fall and thinning',
+    'Dandruff and itchy scalp',
+    'Dry, frizzy or damaged hair',
+    'Oily scalp',
+    'Weak, slow-growing hair',
+  ],
+};
+
+export interface TreatmentItem {
+  name: string;
+  description: string;
+  image?: string;
+}
+
+export interface TreatmentCategory {
   id: string;
   title: string;
-  category: "Clinic Environment" | "Apothecary" | "Treatment" | "Consultation";
-  caption: string;
-  aspectRatio: "aspect-[4/3]" | "aspect-[3/4]" | "aspect-[1/1]" | "aspect-[16/9]";
-  placeholderLabel: string;
+  summary: string;
+  note?: string;
+  image: string;
+  imageAlt: string;
+  items: TreatmentItem[];
 }
 
-export const galleryItems: GalleryItem[] = [
+// Source: Bonica clinic brochure. Descriptions are kept factual and free of guaranteed results.
+export const treatmentCategories: TreatmentCategory[] = [
   {
-    id: "g1",
-    title: "Serene Consultation Space",
-    category: "Clinic Environment",
-    caption: "A quiet, contemplative setting designed for personal diagnostic conversations.",
-    aspectRatio: "aspect-[4/3]",
-    placeholderLabel: "[Client Photo: Clinic Consultation Room Interior]"
+    id: 'face',
+    title: 'Face & skin',
+    summary: 'Professional facial treatments for clearer, smoother, healthier-looking skin.',
+    image: '/treatments/hydrafacial.jpg',
+    imageAlt: 'Hydrafacial treatment being performed on a client',
+    items: [
+      {
+        name: 'Hydrafacial',
+        description:
+          'Cleanses, exfoliates and hydrates the skin with nourishing serums. Helps unclog pores and improve the look of dullness, uneven tone, acne marks and fine lines — with no downtime.',
+      },
+      {
+        name: 'Chemical peel',
+        description:
+          'Gently removes the outer layer of dull, stressed skin to reveal fresher skin beneath. The strength is chosen for your skin, and peels can help with uneven tone, sun damage and acne scars.',
+      },
+      {
+        name: 'Galvanic facial',
+        description:
+          'A non-invasive facial that uses a mild electric current to carry skincare ingredients deeper into the skin. Cleanses, hydrates and refreshes, and is suitable for most skin types — including acne-prone skin.',
+      },
+      {
+        name: 'Laser skin facial',
+        description:
+          'A gentle laser facial that targets sun spots, enlarged pores and dullness for brighter, more even-looking skin.',
+      },
+      {
+        name: 'Microdermabrasion',
+        description:
+          'A non-surgical exfoliation that lifts away dead skin cells, leaving the surface smoother and softer. Can help with marks, scars and sun damage.',
+      },
+      {
+        name: 'Acne care',
+        description:
+          'Acne is one of the most common skin concerns and is often linked to hormones, diet, stress and genetics. We assess the cause and plan treatment for both active acne and the marks it leaves.',
+      },
+    ],
   },
   {
-    id: "g2",
-    title: "Authentic Ayurvedic Apothecary",
-    category: "Apothecary",
-    caption: "Classical medicines, botanical decoctions, and freshly prepared herbal compounds.",
-    aspectRatio: "aspect-[3/4]",
-    placeholderLabel: "[Client Photo: Dispensing Pharmacy / Herb Jars]"
+    id: 'hair',
+    title: 'Hair & scalp',
+    summary: 'Ayurvedic and natural treatments to strengthen hair and care for the scalp.',
+    image: '1747398690600-ffe8ecda9df1',
+    imageAlt: 'A wooden comb drawn through long dark hair',
+    items: [
+      {
+        name: 'Leech therapy for hair fall',
+        description:
+          'A traditional Ayurvedic therapy that improves blood circulation in thinning areas of the scalp, helping deliver nutrients that support stronger hair follicles.',
+      },
+      {
+        name: 'Herbal hair packs',
+        description:
+          'Packs made with herbs such as amla and bhringraj — long valued in Ayurveda for supporting healthy hair and reducing hair fall.',
+      },
+      {
+        name: 'Hair masks & deep conditioning',
+        description:
+          'Concentrated treatments that nourish hair more deeply than regular conditioners, chosen for your hair type — dry, oily, frizzy, damaged or dandruff-prone.',
+      },
+      {
+        name: 'Henna treatment',
+        description:
+          'Pure henna to soften and condition the hair naturally, without roughening or stripping the cuticle.',
+      },
+    ],
   },
   {
-    id: "g3",
-    title: "Therapeutic Treatment Setting",
-    category: "Treatment",
-    caption: "Dedicated treatment beds and equipment for traditional skin & hair applications.",
-    aspectRatio: "aspect-[1/1]",
-    placeholderLabel: "[Client Photo: Treatment Room & Traditional Equipment]"
+    id: 'ayurveda',
+    title: 'Ayurvedic therapies',
+    summary: 'Classical Kerala therapies for relaxation, recovery and overall well-being.',
+    note: 'Panchakarma, yoga and meditation are also available — ask us for details.',
+    image: '1544161515-4ab6ce6db874',
+    imageAlt: 'Abhyangam oil massage',
+    items: [
+      {
+        name: 'Abhyangam',
+        description: 'A full-body massage with warm herbal oils.',
+        image: '1544161515-4ab6ce6db874',
+      },
+      {
+        name: 'Shirodhara',
+        description: 'A steady stream of warm medicated oil poured over the forehead — deeply calming.',
+        image: '/treatments/shirodhara.jpg',
+      },
+      {
+        name: 'Navara Kizhi',
+        description: 'Massage with warm poultices of navara rice cooked in milk and herbs.',
+        image: '/treatments/navara-kizhi.jpg',
+      },
+      {
+        name: 'Pizhichil',
+        description: 'Warm medicated oil poured over the body with a gentle, rhythmic massage.',
+        image: '/treatments/pizhichil.jpg',
+      },
+      {
+        name: 'Elakizhi',
+        description: 'Massage with warm poultices of fresh medicinal leaves.',
+        image: '/treatments/elakizhi.jpg',
+      },
+      {
+        name: 'Naranga Kizhi',
+        description: 'Massage with warm poultices of lemon and herbs.',
+        image: '/treatments/naranga-kizhi.jpg',
+      },
+      {
+        name: 'Hijama (cupping) therapy',
+        description:
+          'An ancient therapy in which cups create gentle suction on the skin. People choose it for pain and inflammation relief, relaxation and well-being.',
+      },
+    ],
   },
-  {
-    id: "g4",
-    title: "Medicinal Botanicals & Oils",
-    category: "Apothecary",
-    caption: "Traditional brass vessels, medicated sesame preparations, and pure plant essences.",
-    aspectRatio: "aspect-[4/3]",
-    placeholderLabel: "[Client Photo: Botanical Ingredients & Formulations]"
-  },
-  {
-    id: "g5",
-    title: "Dr. Jasla P in Practice",
-    category: "Consultation",
-    caption: "Personalized clinical evaluation and constitution assessment.",
-    aspectRatio: "aspect-[3/4]",
-    placeholderLabel: "[Client Photo: Dr. Jasla P with Patient Consultation]"
-  },
-  {
-    id: "g6",
-    title: "Clinic Welcome & Reception",
-    category: "Clinic Environment",
-    caption: "A peaceful sanctuary welcoming patients to holistic aesthetic wellness.",
-    aspectRatio: "aspect-[16/9]",
-    placeholderLabel: "[Client Photo: Clinic Reception & Architecture]"
-  }
 ];
+
+export const steps = [
+  {
+    title: 'Consult',
+    body: 'Meet Dr. Jasla P and talk through your skin or hair concern.',
+  },
+  {
+    title: 'Understand',
+    body: 'Your constitution and current imbalance are assessed.',
+  },
+  {
+    title: 'Treat',
+    body: 'A plan combining therapy, medicines and guidance on diet and routine.',
+  },
+  {
+    title: 'Review',
+    body: 'Follow-up visits as needed to adjust your plan.',
+  },
+];
+
+export interface Product {
+  id: string;
+  type: string;
+  name: string;
+  subtitle?: string;
+  description: string;
+  size: string;
+  price?: string;
+  image: string;
+  imageAlt: string;
+}
+
+export const products: Product[] = [
+  {
+    id: 'vitamin-c-serum',
+    type: 'Skin',
+    name: 'Vitamin C Face Serum',
+    subtitle: '10% Vitamin C',
+    description: 'A lightweight daily face serum with 10% vitamin C.',
+    size: '30 ml',
+    price: '₹240',
+    image: '/products/vitamin-c-serum.jpg',
+    imageAlt: 'Bonica 10% Vitamin C Face Serum in an amber dropper bottle',
+  },
+  {
+    id: 'varnyah',
+    type: 'Skin',
+    name: 'Varnyah',
+    subtitle: 'Varnyachoornam',
+    description: 'A classical Ayurvedic herbal powder for the skin.',
+    size: '50 g',
+    price: '₹180',
+    image: '/products/varnyah.jpg',
+    imageAlt: 'Bonica Varnyah herbal powder jar with saffron and flowers',
+  },
+  {
+    id: 'hair-growth-serum',
+    type: 'Hair',
+    name: 'Hair Growth Serum',
+    description: 'With rosemary, bhringaraj, Anagain™, Procapil™, hibiscus and brahmi.',
+    size: '200 ml',
+    price: '₹599',
+    image: '/products/hair-growth-serum.jpg',
+    imageAlt: 'Bonica Hair Growth Serum bottle and box with rosemary and hibiscus',
+  },
+];
+
+export const faqs = [
+  {
+    q: 'Which treatment is right for me?',
+    a: 'We recommend starting with a consultation. Your skin, hair or health concern is assessed first, so the treatment you receive suits you.',
+  },
+  {
+    q: 'Do you offer both aesthetic treatments and Ayurveda?',
+    a: 'Yes. Alongside classical Ayurvedic therapies, we offer modern facial treatments such as Hydrafacial, chemical peels, galvanic facials, laser skin facials and microdermabrasion.',
+  },
+  {
+    q: 'How soon will I see results?',
+    a: 'Results vary from person to person and depend on the treatment. The doctor will discuss what to expect for your concern at your consultation.',
+  },
+  {
+    q: 'Can I take Ayurvedic medicines alongside my current medication?',
+    a: 'Please tell us about any medicines you are currently taking during your consultation, so your treatment can be planned safely.',
+  },
+  {
+    q: 'How do I book?',
+    a: 'Send a request through this site, message us on WhatsApp or call. We will confirm a time with you directly.',
+  },
+]
