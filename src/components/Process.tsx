@@ -84,7 +84,13 @@ export function Doctor({ onBook }: { onBook: () => void }) {
                 <h3 className="display text-[2rem] md:text-[2.4rem]">{d.name}</h3>
                 <span className="eyebrow text-ink-soft">0{i + 1}</span>
               </div>
-              {d.role && <p className="mt-4 text-[15px] text-ink-soft">{d.role}</p>}
+              {(d.qualifications || d.role) && (
+                <p className="mt-4 text-[15px] leading-relaxed">
+                  {d.qualifications && <span className="font-medium text-forest">{d.qualifications}</span>}
+                  {d.qualifications && d.role && <span className="text-ink-soft"> · </span>}
+                  {d.role && <span className="text-ink-soft">{d.role}</span>}
+                </p>
+              )}
               {d.bio.length > 0 && (
                 <div className="mt-5 max-w-md space-y-3 text-[16px] leading-relaxed text-ink-soft">
                   {d.bio.map((para) => (

@@ -35,6 +35,8 @@ export const clinic = {
 export interface Doctor {
   id: string;
   name: string;
+  /** Degrees as the doctor writes them, e.g. 'BAMS, DAC, PGDCC' */
+  qualifications?: string;
   role: string;
   photo: string;
   bio: string[];
@@ -48,6 +50,7 @@ export const doctors: Doctor[] = [
   {
     id: 'jasla',
     name: 'Dr. Jasla P',
+    qualifications: 'BAMS, DAC, PGDCC',
     role: 'Ayurvedic Physician · Skin & Hair Care Specialist · Postnatal Care',
     photo: '/team/dr-jasla-p.jpg',
     experience: { years: 10, plus: true },
@@ -62,7 +65,8 @@ export const doctors: Doctor[] = [
   {
     id: 'farshana',
     name: 'Dr. Farshana Kuniyil',
-    role: 'BAMS · Ayurvedic Physician',
+    qualifications: 'BAMS',
+    role: 'Ayurvedic Physician',
     photo: '/team/dr-farsana.jpg',
     experience: { years: 7 },
     bio: [
