@@ -15,8 +15,6 @@ export const clinic = {
   doctorRole: 'Ayurvedic Physician',
   phone: '+919847291010',
   phoneDisplay: '+91 98472 91010',
-  phone2: '+919895036577',
-  phone2Display: '+91 98950 36577',
   whatsapp: '919847291010',
   // Handle from the clinic brochure (same on Instagram, Facebook and X)
   instagram: 'https://www.instagram.com/bonica_aesthetic_clinic/',

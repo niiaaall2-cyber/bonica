@@ -6,7 +6,7 @@ import { LogoWordmark } from './brand';
 export function Visit({ onBook }: { onBook: () => void }) {
   const details = [
     { k: 'Hours', v: clinic.hours, sub: clinic.hoursNote },
-    { k: 'Phone', phones: [clinic.phone, clinic.phone2] },
+    { k: 'Phone', v: clinic.phoneDisplay, href: `tel:${clinic.phone}` },
     { k: 'Email', v: clinic.email, href: `mailto:${clinic.email}` },
     {
       k: 'Address',
@@ -58,20 +58,6 @@ export function Visit({ onBook }: { onBook: () => void }) {
 
         <dl className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {details.map((d) => {
-            if ('phones' in d && d.phones) {
-              return (
-                <div key={d.k} className="rounded-[18px] bg-bone p-6">
-                  <dt className="eyebrow text-ink-soft">{d.k}</dt>
-                  {d.phones.map((ph) => (
-                    <dd key={ph} className="first-of-type:mt-6 mt-1.5">
-                      <a href={`tel:${ph}`} className="text-lg hover:text-forest">
-                        {ph.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2')}
-                      </a>
-                    </dd>
-                  ))}
-                </div>
-              );
-            }
             const inner = (
               <>
                 <dt className="eyebrow text-ink-soft">{d.k}</dt>
