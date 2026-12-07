@@ -168,6 +168,21 @@ export const treatmentCategories: TreatmentCategory[] = [
         description:
           'Acne is one of the most common skin concerns and is often linked to hormones, diet, stress and genetics. We assess the cause and plan treatment for both active acne and the marks it leaves.',
       },
+      {
+        name: 'Microneedling',
+        description:
+          'Fine needles create tiny micro-channels in the skin to prompt the body’s natural healing response. Used for acne scars, pigmentation, open pores and fine lines.',
+      },
+      {
+        name: 'PRP for skin',
+        description:
+          'Platelet-rich plasma prepared from a small sample of your own blood, then applied to the face. Used for dullness, uneven tone and acne scars. Sessions are spaced a few weeks apart over a course.',
+      },
+      {
+        name: 'Glutathione IV',
+        description:
+          'An intravenous infusion of glutathione, an antioxidant naturally produced by the body. Chosen for skin brightness and overall well-being. Given at the clinic under medical supervision, after an assessment of your health.',
+      },
     ],
   },
   {
@@ -178,9 +193,9 @@ export const treatmentCategories: TreatmentCategory[] = [
     imageAlt: 'A wooden comb drawn through long dark hair',
     items: [
       {
-        name: 'Leech therapy for hair fall',
+        name: 'Leech therapy',
         description:
-          'A traditional Ayurvedic therapy that improves blood circulation in thinning areas of the scalp, helping deliver nutrients that support stronger hair follicles.',
+          'A classical Ayurvedic therapy where medicinal leeches are applied to specific areas to improve blood flow and remove impurities. Used for hair fall, varicose veins, skin conditions and localised pain. Carried out at the clinic under sterile conditions.',
       },
       {
         name: 'Herbal hair packs',
@@ -196,6 +211,26 @@ export const treatmentCategories: TreatmentCategory[] = [
         name: 'Henna treatment',
         description:
           'Pure henna to soften and condition the hair naturally, without roughening or stripping the cuticle.',
+      },
+      {
+        name: 'GFC — Growth Factor Concentrate',
+        description:
+          'A hair treatment that uses concentrated growth factors drawn from a small sample of your own blood. The growth factors are prepared and applied to the scalp to strengthen the follicles and support regrowth. Often chosen for hair thinning and early hair loss.',
+      },
+      {
+        name: 'Exmos GFC',
+        description:
+          'A specialised growth factor concentrate for hair, prepared with the Exmos kit for a higher yield of growth factors. Same principle as standard GFC, with a stronger preparation.',
+      },
+      {
+        name: 'PRP for hair',
+        description:
+          'Platelet-rich plasma prepared from your own blood and applied to the scalp. Used for hair fall and thinning. Sessions are spaced a few weeks apart over a course.',
+      },
+      {
+        name: 'Microneedling for the scalp',
+        description:
+          'Fine needles create tiny micro-channels in the scalp, supporting hair growth by improving blood flow to the follicles. Often combined with GFC or PRP.',
       },
     ],
   },
@@ -240,7 +275,26 @@ export const treatmentCategories: TreatmentCategory[] = [
       {
         name: 'Hijama (cupping) therapy',
         description:
-          'An ancient therapy in which cups create gentle suction on the skin. People choose it for pain and inflammation relief, relaxation and well-being.',
+          'A traditional therapy where small cups create gentle suction on the skin to draw out stagnant blood and improve circulation. Used for pain relief, muscle tension, inflammation and general well-being. Carried out at the clinic under hygienic conditions.',
+      },
+    ],
+  },
+  {
+    id: 'clinics',
+    title: 'Specialist clinics',
+    summary: 'Dedicated consultations for conditions that need focused, ongoing care.',
+    image: '1758691462071-757bca955439',
+    imageAlt: 'A private consultation between doctor and patient',
+    items: [
+      {
+        name: 'Varicose vein clinic',
+        description:
+          'A dedicated consultation for varicose veins — the enlarged, twisted veins that often appear on the legs. Treatment combines Ayurvedic therapies such as leech therapy and medicated oil applications with guidance on lifestyle and diet. Early care helps prevent the condition from progressing.',
+      },
+      {
+        name: 'Piles clinic',
+        description:
+          'Dedicated care for piles (haemorrhoids) through Ayurvedic management. Consultation includes an assessment of the grade and symptoms, followed by a treatment plan using classical medicines, local applications and dietary guidance.',
       },
     ],
   },
